@@ -448,8 +448,9 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
 .calday.blue{background:#8bbbdd;border-color:#6ea4c9;color:#08202e}
 .calday.red{background:#c8102e;border-color:#c8102e;color:#fdf0f2}
 .calday.cheat{background:#f4b6bd;border-color:#e58f9a;color:#3a0a10}
-.calday.under{background:#f1d98a;border-color:#d9bd5f;color:#2e2406}
-.calday.part{box-shadow:inset 0 -5px 0 rgba(8,8,8,.22)}
+.calday.under{background:#c8102e;border-color:#c8102e;color:#fdf0f2}
+.calday.gold{background:#f1d98a;border-color:#d9bd5f;color:#2e2406}
+.calday.part{background:#dedcd6;border-color:#cbc8c0}
 .calday.miss{opacity:.62}
 .calday.miss:before{content:'';position:absolute;left:50%;top:50%;width:13px;height:1px;background:currentColor;
   opacity:.38;transform:translate(-50%,-50%) rotate(-22deg)}
@@ -459,7 +460,6 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
 .calday.sel{box-shadow:0 0 0 2px var(--ink);z-index:2}
 .calday.today.sel{box-shadow:0 0 0 2px var(--red)}
 .calday.today{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.calday.k15:after{content:'';position:absolute;inset:2px;border:2px solid #d9a521;pointer-events:none}
 .calday .sd{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;
   background:#fff;box-shadow:0 0 0 1px rgba(8,8,8,.6);pointer-events:none}
 .calday.trip{outline:1.5px dashed #4f7ea8;outline-offset:-3px}
@@ -475,6 +475,15 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
 .monthline{font-size:9px;letter-spacing:.12em;opacity:.6;margin:2px 0 6px;text-transform:lowercase;min-height:12px}
 .paintbar{margin:8px 0 2px}
 .paintbar .row{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.grp{border-top:1px solid var(--hair2)}
+.grp summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;cursor:pointer}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary b{font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.grp summary span{font-family:var(--hand);font-size:16px;opacity:.65}
+.grp[open] summary b:after{content:' \2212';opacity:.4}
+.grp:not([open]) summary b:after{content:' +';opacity:.4}
+.grp .cklist{margin:0 0 8px}
+.triprow{border-top:1px solid var(--hair2)!important;padding:13px 0!important}
 .sleepin{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
 .sleepin .numcell{flex:1;min-width:0}
 .sleepin .tier{flex:0 0 auto;padding:11px 9px;margin-bottom:0}
@@ -486,16 +495,16 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
 .cfgrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .lifestats{margin-top:30px;border-top:1px solid var(--ink);padding-top:14px}
 .lifestats .lsh{display:flex;justify-content:space-between;align-items:baseline}
-.lifestats .lsh b{font-family:var(--disp);font-size:22px;font-weight:400;letter-spacing:-.02em}
-.lifestats .lsh span{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.5}
-.lifestats .big{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:18px}
-.lifestats .big span{font-family:var(--hand);font-size:17px;line-height:1.1;opacity:.75;max-width:42%}
-.lifestats .big b{font-family:var(--disp);font-size:58px;line-height:.85;font-weight:400;letter-spacing:-.03em}
-.lifestats .big b em{font-style:normal;font-size:24px;opacity:.4;letter-spacing:0}
-.lifestats .sub{font-size:9px;letter-spacing:.1em;opacity:.55;text-align:right;margin-top:5px;text-transform:lowercase}
-.lifestats .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-top:22px;border-top:1px solid var(--hair);padding-top:16px}
-.lifestats .lgrid div b{display:block;font-family:var(--disp);font-size:26px;font-weight:400;line-height:1}
-.lifestats .lgrid div span{display:block;font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin-top:4px}
+.lifestats .lsh b{font-family:var(--disp);font-size:34px;font-weight:400;letter-spacing:-.02em}
+.lifestats .lsh span{font-family:var(--disp);font-size:22px;letter-spacing:-.02em;text-transform:lowercase;opacity:.8}
+.lifestats .big{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:20px}
+.lifestats .big span{font-family:var(--disp);font-size:25px;line-height:1;letter-spacing:-.02em;max-width:46%;text-transform:lowercase}
+.lifestats .big b{font-family:var(--disp);font-size:60px;line-height:.85;font-weight:400;letter-spacing:-.03em}
+.lifestats .big b em{font-style:normal;font-size:26px;opacity:.4;letter-spacing:0}
+.lifestats .sub{font-size:11px;letter-spacing:.08em;opacity:.65;text-align:right;margin-top:6px;text-transform:lowercase}
+.lifestats .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:26px;border-top:1px solid var(--hair);padding-top:20px}
+.lifestats .lgrid div b{display:block;font-family:var(--disp);font-size:42px;font-weight:400;line-height:.95;letter-spacing:-.02em}
+.lifestats .lgrid div span{display:block;font-family:var(--disp);font-size:17px;letter-spacing:-.01em;text-transform:lowercase;opacity:.7;margin-top:4px}
 .lifestats .nudge{margin-top:18px;font-size:9px;letter-spacing:.1em;opacity:.7;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .callegend i.g15{border:2px solid #d9a521}
 .callegend i.sdl{border-radius:50%;width:7px;height:7px;flex:0 0 7px;margin:0 2px;background:#fff;border-color:rgba(8,8,8,.6)}
@@ -739,7 +748,6 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
       <div class="dch"><b id="dayCardDate">today</b><s id="dayCardState">not logged</s></div>
       <button class="backtoday" id="backToday">&larr; back to today</button>
       <ul class="cklist" id="ckList"></ul>
-      <div id="lifeCfg"></div>
     </div>
 
     <div class="cuthead rv" id="cutStreak" style="margin-top:16px"></div>
@@ -748,22 +756,8 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
     <div class="yrchips rv" id="yrChips"></div>
     <div class="calnav rv"><button class="lbtn" id="calPrev">&lsaquo;</button><b id="calTitle"></b><button class="lbtn" id="calNext">&rsaquo;</button></div>
     <p class="monthline rv" id="monthLine"></p>
-    <p class="caltip rv">tap a day to fill it in &mdash; or paint to backfill past days fast. swipe to change month.</p>
     <div class="paintbar rv" id="paintBar"></div>
     <div class="calwrap rv" id="calWrap"></div>
-    <div class="callegend rv">
-      <span><i class="lg"></i>calories hit</span>
-      <span><i class="dg"></i>calories + steps or gym</span>
-      <span><i class="bl"></i>cals + steps + gym</span>
-      <span><i class="rd"></i>went over</span>
-      <span><i class="un"></i>went under</span>
-      <span><i class="pk"></i>planned cheat day</span>
-      <span><i class="td"></i>today</span>
-      <span><i></i>open</span>
-      <span><i class="g15"></i>15k steps</span>
-      <span><i class="sdl"></i>personal study</span>
-      <span><i class="tr"></i>travel / out of town</span>
-    </div>
     <div class="lifestats rv" id="lifeStats"></div>
     <input type="file" id="lifeFile" accept="application/json" style="display:none">
 
@@ -779,20 +773,9 @@ input[type=date]{background:none;border:1px solid var(--hair);color:inherit;padd
       <div class="numcell"><label>for the week of</label><input id="wDt" type="date"></div>
       <button class="btn sm" id="wSave" style="width:auto;padding:12px 18px">log</button>
     </div>
-    <p class="tiny rv" style="opacity:.5;margin:6px 0 0">pick any day to fix or add a past week &mdash; it files under that week&rsquo;s monday.</p>
     <p class="flagline rv" id="wFlag" style="display:none"></p>
 
 
-    <p class="eyebrow rv" style="margin-top:28px">the rules</p>
-    <ul class="rulelist rv">
-      <li><em>01</em>one bad day doesn&rsquo;t matter. get back to the plan at the next meal, not next monday.</li>
-      <li><em>02</em>don&rsquo;t train or chase steps with a fever, chills, or lightheadedness. the deficit can wait.</li>
-      <li><em>03</em>if the weekly average stalls 2&ndash;3 weeks, drop calories by 100&ndash;150. not more.</li>
-      <li><em>04</em>judge it on weekly weights. daily numbers are water, not fat.</li>
-      <li><em>05</em>planned cheat days: 2 a month max, marked ahead of time, about a week apart. light red on the calendar. still hit your steps and drink lots of water.</li>
-      <li><em>06</em>going over calories unplanned, or cheating two days in a row, is not allowed. that day is red and it counts as missed.</li>
-      <li><em>07</em>undereating is not a win. more than 150 under your target is amber and breaks the streak. keep the muscle, cut the fat.</li>
-    </ul>
   </section>
 
   <!-- 02 PHYSIQUE -->
@@ -1560,21 +1543,9 @@ function closeSheet(){
 const CUT={start:'2026-10-05',end:'2027-01-15',backup:'2027-01-15',from:165.7,goal:145};
 /* plan lines are anchored to where he actually was on oct 26, not the day-one weight */
 const PLAN_FROM=['2026-10-26',153.9];
-const CUT_DAILY=[
-  {id:'cal', t:'calories hit',        d:'within 150 of your target'},
-  {id:'miss',t:'went over',           d:'more than 150 over \u2014 marks the day red'},
-  {id:'under',t:'went under',         d:'more than 150 under \u2014 not a win, breaks the streak'},
-  {id:'cheat',t:'planned cheat day',  d:'max 2 a month \u00b7 never back to back \u00b7 still hit steps + drink lots of water'},
-  {id:'prot',t:'protein goal',        d:'140g or more'},
-  {id:'step',t:'steps',               d:'10k is the floor \u00b7 15k on days you don\u2019t train \u00b7 6k/8k count in 2026 only', tiers:true},
-  {id:'gym', t:'went to the gym',     d:'trained today'},
-  {id:'cardio',t:'30 min cardio',     d:'incline walk, stairmaster or jump rope \u00b7 phone on you'},
-  {id:'sup', t:'supplements',         d:'creatine 5g \u00b7 vit d + fish oil with food \u00b7 magnesium 30\u201360 min before bed'},
-  {id:'stud',t:'personal study',      d:'read, learn, work on something that is yours'},
-  {id:'water',t:'water',              water:true},
-  {id:'sleep',t:'sleep',              sleep:true},
-  {id:'trip',t:'travel / out of town',d:'still counts in the 365 \u00b7 a missing log isn\u2019t crossed out'},
-];
+const CUT_DAILY=[];
+const CAL_OPTS=[['cal','calories hit'],['miss','went over'],['under','went under'],['cheat','planned cheat day']];
+const CAL_SET=CAL_OPTS.map(x=>x[0]);
 /* step tiers — any of them counts as steps met */
 const STEP_TIERS=[
   {id:'s6', n:'6k',  d:'busy day floor'},
@@ -1599,7 +1570,7 @@ function stepTier(r){
   return t?t.n:(r.d.indexOf('step')>=0?'':null);
 }
 /* calories decides the colour before anything else */
-const CUT_COLORS={lgreen:'calories',dgreen:'calories + steps or gym',blue:'calories + steps + gym',red:'went over',under:'went under',cheat:'planned cheat day'};
+const CUT_COLORS={lgreen:'calories',dgreen:'calories + steps or gym',blue:'calories + steps + gym',red:'went over',under:'went under',cheat:'planned cheat day',gold:'15k steps',part:'partly logged'};
 const CUT_WEEKLY=[
   {id:'gym', t:'gym sessions',        d:'back · chest · legs · biceps', n:3},
   {id:'rope',t:'jump rope',           d:'two sessions',                 n:2},
@@ -1645,6 +1616,7 @@ function dayColor(str){
   if(has('under'))return 'under';              /* eating too little is not a win */
   if(!has('cal'))return 'part';                /* logged, but calories undecided */
   const st=stepHit(r,str);
+  if(has('s15'))return 'gold';                 /* calories hit + 15k = earned */
   if(st&&has('gym'))return 'blue';
   if(st||has('gym'))return 'dgreen';      /* gym day with calories hit counts, steps optional */
   return 'lgreen';
@@ -1655,23 +1627,11 @@ function dayHit(r,str){
   if(r.d.indexOf('cheat')>=0)return true;      /* planned cheat day keeps the streak */
   return r.d.indexOf('cal')>=0 && r.d.indexOf('miss')<0 && r.d.indexOf('under')<0;
 }
-const dayTouched=r=>!!r&&(r.k!=null||r.s!=null||r.w!=null||r.bt!=null||(r.d&&r.d.length>0));
+const dayTouched=r=>!!r&&(r.k!=null||r.s!=null||(r.d&&r.d.length>0));
 
 /* ---- life helpers ---- */
 const MONNAMES=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const yearDays=y=>((y%4===0&&(y%100!==0||y%400===0))?366:365);
-function sleepHrs(r){
-  if(!r||!r.bt||!r.wk)return null;
-  const b=r.bt.split(':').map(Number), w=r.wk.split(':').map(Number);
-  let m=(w[0]*60+w[1])-(b[0]*60+b[1]);
-  if(m<=0)m+=1440;
-  return m/60;
-}
-function fmtT(t){
-  if(!t)return '';
-  const a=t.split(':').map(Number), h=a[0]%12||12;
-  return h+(a[1]?':'+String(a[1]).padStart(2,'0'):':00')+(a[0]>=12?'pm':'am');
-}
 const hasFlag=(r,id)=>!!(r&&r.d&&r.d.indexOf(id)>=0);
 
 /* ---- header ---- */
@@ -1713,7 +1673,7 @@ function paceTarget(str){
 }
 
 /* ---- today's card ---- */
-let cutDay=null;
+let cutDay=null, openGrp=null;
 function renderDayCard(){
   const str=cutDay||todayStr();
   cutDay=str;
@@ -1731,39 +1691,33 @@ function renderDayCard(){
   if(bt)bt.style.display=isToday?'none':'block';
   if(card)card.classList.toggle('past',!isToday);
   const on=(r.d||[]);
-  const cf=cutStore().cfg;
-  $('#ckList').innerHTML=CUT_DAILY.map(it=>{
-    if(it.tiers){
-      return '<li class="ckitem steprow'+(stepHit(r,str)?' on':'')+'">'+
-        '<span class="ckbox"></span><span class="ct"><b>'+it.t+'</b><s>'+it.d+'</s></span>'+
-        '<span class="tiers">'+STEP_TIERS.map(t=>
-          '<button class="tier'+(on.includes(t.id)?' on':'')+'" data-t="'+t.id+'" title="'+t.d+'">'+t.n+'</button>'
-        ).join('')+'</span></li>';
-    }
-    if(it.water){
-      const oz=r.w||0;
-      return '<li class="ckitem waterrow'+(oz>=cf.water?' on':'')+'"><span class="ckbox"></span><span class="ct"><b>water</b><s>'+oz+' / '+cf.water+' oz \u00b7 a jug is 128</s></span>'+
-        '<span class="tiers"><button class="tier" data-w="-32">\u221232</button><button class="tier" data-w="32">+32</button><button class="tier" data-w="128">jug</button></span></li>';
-    }
-    if(it.sleep){
-      const h=sleepHrs(r), hit=h!=null&&h>=cf.sleep;
-      const txt=h==null?('usual '+fmtT(cf.bed)+' \u2192 '+fmtT(cf.wake)+' \u00b7 goal '+cf.sleep+'h'):
-        (h.toFixed(1).replace(/\.0$/,'')+' h'+(hit?' \u00b7 goal hit':' \u00b7 under '+cf.sleep+'h'));
-      return '<li class="ckitem sleeprow'+(hit?' on':'')+'"><span class="ckbox"></span><span class="ct"><b>sleep \u2014 last night</b><s>'+txt+'</s>'+
-        '<div class="sleepin"><div class="numcell"><label>bed</label><input type="time" data-sl="bt" value="'+(r.bt||'')+'"></div>'+
-        '<div class="numcell"><label>wake</label><input type="time" data-sl="wk" value="'+(r.wk||'')+'"></div>'+
-        '<button class="tier" data-usual="1">usual</button></div></span></li>';
-    }
-    const desc=it.id==='cal'?('within 150 of '+cf.cal+' \u00b7 '+cf.phase):it.d;
-    return '<li class="ckitem'+(on.includes(it.id)?' on':'')+'" data-ck="'+it.id+'">'+
-      '<span class="ckbox"></span><span class="ct"><b>'+it.t+'</b><s>'+desc+'</s></span></li>';
-  }).join('');
+  const has=id=>on.indexOf(id)>=0;
+  const row=(id,t)=>'<li class="ckitem'+(has(id)?' on':'')+'" data-ck="'+id+'"><span class="ckbox"></span><span class="ct"><b>'+t+'</b></span></li>';
+  const calPick=CAL_OPTS.find(o=>has(o[0]));
+  const tierObj=STEP_TIERS.find(t=>has(t.id));
+  const fit=[has('gym')?'gym':'',tierObj?tierObj.n:'',has('cardio')?'cardio':''].filter(Boolean);
+  const dly=[has('sup')?'supps':'',has('water')?'water':'',has('stud')?'study':'',has('sleep8')?'sleep':''].filter(Boolean);
+  const grp=(key,title,sum,body)=>'<details class="grp" data-g="'+key+'"'+(openGrp===key?' open':'')+'><summary><b>'+title+'</b><span>'+(sum||'\u2013')+'</span></summary><ul class="cklist">'+body+'</ul></details>';
+  $('#ckList').innerHTML=
+    grp('cal','calories',[calPick?calPick[1]:'',has('prot')?'protein':''].filter(Boolean).join(' \u00b7 '),
+      CAL_OPTS.map(o=>row(o[0],o[1])).join('')+row('prot','protein 140g'))+
+    grp('fit','fitness',fit.join(' \u00b7 '),
+      row('gym','went to the gym')+
+      '<li class="ckitem steprow'+(stepHit(r,str)?' on':'')+'"><span class="ckbox"></span><span class="ct"><b>steps</b></span>'+
+      '<span class="tiers">'+STEP_TIERS.map(t=>'<button class="tier'+(has(t.id)?' on':'')+'" data-t="'+t.id+'">'+t.n+'</button>').join('')+'</span></li>'+
+      row('cardio','cardio (not steps)'))+
+    grp('dly','daily',dly.join(' \u00b7 '),
+      row('sup','supplements')+row('water','water \u2014 a jug or more')+row('stud','personal study')+row('sleep8','slept 8 hours'))+
+    '<li class="ckitem triprow'+(has('trip')?' on':'')+'" data-ck="trip"><span class="ckbox"></span><span class="ct"><b>travel / out of town</b></span></li>';
+  $$('#ckList details.grp').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open){openGrp=d.dataset.g;$$('#ckList details.grp').forEach(o=>{if(o!==d)o.open=false;});}
+    else if(openGrp===d.dataset.g)openGrp=null;
+  }));
   $$('#ckList .tier[data-t]').forEach(bt=>bt.onclick=e=>{
     e.stopPropagation();
     const id=bt.dataset.t, rec=dayRec(cutDay);
     rec.d=rec.d||[];
     const had=rec.d.indexOf(id)>=0;
-    /* one tier at a time, and clear the legacy flag */
     [...STEP_IDS,'step'].forEach(x=>{const j=rec.d.indexOf(x);if(j>=0)rec.d.splice(j,1);});
     if(!had)rec.d.push(id);
     save();renderDayCard();renderCalendar();renderStreak();
@@ -1784,47 +1738,10 @@ function renderDayCard(){
         if(cnt>=2){toast('2 planned cheat days a month max');return;}
       }
       rec.d.push(id);
-      /* hit / over / under / planned cheat are one choice — ticking one clears the others */
-      const CAL_SET=['cal','miss','under','cheat'];
       if(CAL_SET.indexOf(id)>=0)CAL_SET.forEach(x=>{if(x!==id){const j=rec.d.indexOf(x);if(j>=0)rec.d.splice(j,1);}});
     } else rec.d.splice(i,1);
     save();renderDayCard();renderCalendar();renderStreak();
     if(navigator.vibrate)navigator.vibrate(6);
-  });
-  $$('#ckList .tier[data-w]').forEach(bt=>bt.onclick=e=>{
-    e.stopPropagation();
-    const rec=dayRec(cutDay);
-    rec.w=Math.max(0,(rec.w||0)+(+bt.dataset.w));
-    save();renderDayCard();renderCalendar();
-    if(navigator.vibrate)navigator.vibrate(6);
-  });
-  $$('#ckList input[data-sl]').forEach(inp=>inp.onchange=()=>{
-    const rec=dayRec(cutDay);rec[inp.dataset.sl]=inp.value||null;
-    save();renderDayCard();renderCalendar();
-  });
-  $$('#ckList .tier[data-usual]').forEach(bt=>bt.onclick=e=>{
-    e.stopPropagation();
-    const rec=dayRec(cutDay), c2=cutStore().cfg;
-    rec.bt=c2.bed;rec.wk=c2.wake;
-    save();renderDayCard();renderCalendar();
-  });
-}
-function renderLifeCfg(){
-  const el=$('#lifeCfg');if(!el)return;
-  const cf=cutStore().cfg;
-  const cell=(lab,key,type,val,step)=>'<div class="numcell"><label>'+lab+'</label><input data-cf="'+key+'" type="'+type+'" value="'+val+'"'+(step?' step="'+step+'" inputmode="decimal"':'')+'></div>';
-  el.innerHTML='<details class="lifecfg"><summary>my defaults</summary><div class="cfgrow">'+
-    cell('usual bed','bed','time',cf.bed)+cell('usual wake','wake','time',cf.wake)+
-    cell('sleep goal (h)','sleep','number',cf.sleep,'0.5')+cell('water goal (oz)','water','number',cf.water,'4')+
-    cell('calorie target','cal','number',cf.cal,'50')+
-    '<div class="numcell"><label>phase</label><select data-cf="phase">'+['cut','maintain','bulk'].map(p=>'<option'+(cf.phase===p?' selected':'')+'>'+p+'</option>').join('')+'</select></div>'+
-    '</div></details>';
-  $$('#lifeCfg [data-cf]').forEach(inp=>inp.onchange=()=>{
-    const k=inp.dataset.cf, c=cutStore().cfg;
-    if(inp.type==='number'){const v=parseFloat(inp.value);if(isNaN(v)||v<=0)return;c[k]=v;}
-    else if(inp.type==='time'){if(!inp.value)return;c[k]=inp.value;}
-    else c[k]=inp.value;
-    save();renderDayCard();renderLifeStats();
   });
 }
 function bindCutInputs(){
@@ -1934,7 +1851,6 @@ function renderCalendar(){
     let cls='calday inrange';
     if(col)cls+=' '+col;
     else if(!trip&&str<today&&str>=crossFrom(y))cls+=' miss';
-    if(hasFlag(r,'s15'))cls+=' k15';
     if(trip)cls+=' trip';
     if(str>today)cls+=' fut';
     if(str===today)cls+=' today';
@@ -1988,22 +1904,21 @@ function renderCalendar(){
 function renderLifeStats(){
   const el=$('#lifeStats');if(!el)return;
   ensureView();
-  const y=viewY, c=cutStore(), cf=c.cfg, today=todayStr(), total=yearDays(y);
+  const y=viewY, c=cutStore(), today=todayStr(), total=yearDays(y);
   const keys=Object.keys(c.days).filter(k=>k.indexOf(y+'-')===0);
   const n=f=>keys.filter(k=>f(c.days[k],k)).length;
   const cy=+today.slice(0,4);
   const elapsed=y<cy?total:(y>cy?0:daysBetween(y+'-01-01',today)+1);
   const study=n(r=>hasFlag(r,'stud')), steps=n((r,k)=>stepHit(r,k));
-  const pct=v=>elapsed?Math.round(v/elapsed*100)+'% of days so far':'not started';
+  const pct=v=>elapsed?Math.round(v/elapsed*100)+'% so far':'not started';
   /* study streak up to today (or yesterday if today isn't ticked yet) */
   let streak=0, d=y===cy?today:y+'-12-31';
   if(!hasFlag(c.days[d],'stud'))d=sOf(new Date(dOf(d).getTime()-86400000));
   while(d.indexOf(y+'-')===0&&hasFlag(c.days[d],'stud')){streak++;d=sOf(new Date(dOf(d).getTime()-86400000));}
-  const sl=keys.map(k=>sleepHrs(c.days[k])).filter(v=>v!=null);
-  const avg=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'\u2013';
+  const left=Math.max(0,total-elapsed);
   const cell=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
   const lb=c.lastBackup, stale=!lb||daysBetween(lb,today)>30;
-  el.innerHTML='<div class="lsh"><b>'+y+'</b><span>in numbers</span></div>'+
+  el.innerHTML='<div class="lsh"><b>'+y+'</b><span>'+(y>=cy&&y===cy?left+' days left':'')+'</span></div>'+
     '<div class="big"><span>you did your personal study</span><b>'+study+'<em> / '+total+'</em></b></div>'+
     '<div class="sub">'+streak+' day streak \u00b7 '+pct(study)+'</div>'+
     '<div class="big"><span>you got your steps in</span><b>'+steps+'<em> / '+total+'</em></b></div>'+
@@ -2012,17 +1927,15 @@ function renderLifeStats(){
       cell(n(r=>hasFlag(r,'s15')),'15k days')+
       cell(n(r=>hasFlag(r,'s10')||hasFlag(r,'s15')),'10k or more')+
       cell(n(r=>hasFlag(r,'gym')),'gym days')+
-      cell(n(r=>hasFlag(r,'cardio')),'cardio')+
-      cell(n(r=>hasFlag(r,'prot')),'protein 140')+
-      cell(n(r=>{const h=sleepHrs(r);return h!=null&&h>=cf.sleep;}),'sleep '+cf.sleep+'h+')+
-      cell(avg,'avg sleep (h)')+
-      cell(n(r=>(r.w||0)>=cf.water),'water '+cf.water+'oz+')+
+      cell(n(r=>hasFlag(r,'cardio')),'cardio days')+
+      cell(n(r=>hasFlag(r,'prot')),'protein days')+
+      cell(n(r=>hasFlag(r,'sleep8')),'slept 8 hours')+
+      cell(n(r=>hasFlag(r,'water')),'water days')+
       cell(n((r,k)=>dayHit(r,k)),'calories hit')+
       cell(n(r=>hasFlag(r,'cheat')),'cheat days')+
       cell(n(r=>hasFlag(r,'trip')),'travel days')+
-      cell(Math.max(0,total-elapsed),'days left')+
     '</div>'+
-    (stale?'<div class="nudge"><span>'+(lb?'last backup '+lb:'no backup yet')+' \u2014 your data lives in this browser</span><button class="lbtn" id="lifeBackup">export now</button></div>':'');
+    (stale?'<div class="nudge"><span>'+(lb?'last backup '+lb:'no backup yet')+'</span><button class="lbtn" id="lifeBackup">export now</button></div>':'');
   const lbk=$('#lifeBackup');if(lbk)lbk.onclick=()=>$('#exportBtn').click();
 }
 /* merge a steps file: {"steps":{"2026-01-03":8123},"study":["2026-01-03"]} */
@@ -2132,7 +2045,7 @@ function renderWeekly(){
     if(navigator.vibrate)navigator.vibrate(6);
   });
 }
-function renderCut(){renderCutHead();renderDayCard();renderLifeCfg();renderCalendar();renderStreak();renderWeekly();}
+function renderCut(){renderCutHead();renderDayCard();renderCalendar();renderStreak();renderWeekly();}
 
 /* ============================================================
    SCROLL STORY

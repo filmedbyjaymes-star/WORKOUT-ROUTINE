@@ -1045,7 +1045,7 @@ const SPLIT=[
   {key:'tue',day:'tuesday',focus:'rest / walk',mins:10,steps:6000,gym:false,
    ex:[{n:'walk',s:'6k steps minimum · 10 min after each meal',tag:'time'}]},
   {key:'wed',day:'wednesday',focus:'legs',mins:60,steps:6000,gym:true,
-   ex:[{n:'squat',s:'3 sets · 6-10 reps'},
+   ex:[{n:'squat',s:'3 sets · 6-10 reps',alts:['back','zercher'],plain:'back'},
        {n:'deadlift',s:'3 sets · 5-8 reps'},
        {n:'leg curls',s:'3 sets · 12-15 reps'},
        {n:"l's",s:'3 sets · 8-10 reps'},
@@ -1145,7 +1145,9 @@ const norm=s=>String(s||'').trim().toLowerCase();
 function exName(x){
   if(!x.alts)return x.n;
   const p=(DB.pick&&DB.pick[x.n]);
-  return x.n+' ('+(x.alts.indexOf(p)>=0?p:x.alts[0])+')';
+  const a=x.alts.indexOf(p)>=0?p:x.alts[0];
+  if(x.plain&&a===x.plain)return x.n;   /* the original lift keeps its old name so history + PRs stay intact */
+  return x.n+' ('+a+')';
 }
 const fmtDate=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toLowerCase();};
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -1504,7 +1506,7 @@ function fillSheet(x){
   $('#sheetSub').textContent=x.s+(x.hist?'  ·  prev: '+x.hist:'');
   const last=isLift?lastFor(nm):null,best=isLift?bestFor(nm):null,nt=isLift?nextTarget(nm):null;
   let html='';
-  if(x.alts)html+='<div class="altpick">'+x.alts.map(a=>'<button class="altbtn'+(nm===x.n+' ('+a+')'?' on':'')+'" data-a="'+a+'">'+a+'</button>').join('')+'</div>';
+  if(x.alts)html+='<div class="altpick">'+x.alts.map(a=>'<button class="altbtn'+(nm===(x.plain===a?x.n:x.n+' ('+a+')')?' on':'')+'" data-a="'+a+'">'+a+'</button>').join('')+'</div>';
   if(isLift){
     html+='<div class="bestgrid" style="margin-bottom:14px">'+
       '<div><span>last</span><b>'+(last?last.weight+' × '+last.reps:'—')+'</b><i>'+(last?fmtDate(last.date):'not logged')+'</i></div>'+

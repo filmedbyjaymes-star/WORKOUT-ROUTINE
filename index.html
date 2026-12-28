@@ -1047,7 +1047,8 @@ const SPLIT=[
   {key:'wed',day:'wednesday',focus:'legs',mins:60,steps:6000,gym:true,
    ex:[{n:'squat',s:'3 sets · 6-10 reps',alts:['back','zercher'],plain:'back'},
        {n:'deadlift',s:'3 sets · 5-8 reps'},
-       {n:'leg curls',s:'3 sets · 12-15 reps'},
+       {n:'leg extension',s:'3 sets · 12-15 reps'},
+       {n:'seated leg curl',s:'3 sets · 12-15 reps'},
        {n:'hip abductors',s:'3 sets · 12-15 reps'},
        {n:'calf raises',s:'3-4 sets · 12-20 reps'},
        {n:"l's",s:'3 sets · 8-10 reps'},
@@ -1137,8 +1138,14 @@ const DEFAULTS={
     {id:'nktt49w',exercise:'squat',weight:315,reps:1,sets:3,date:'2026-08-16'}
   ]
 };
+/* one-time: sets logged under 'leg curls' were really leg extensions, so move them over (seated leg curl starts fresh) */
+function fixLegExt(d){
+  if(!d||!Array.isArray(d.logs)||d.fixLegExt)return d;
+  d.logs.forEach(l=>{if(String(l.exercise||'').trim().toLowerCase()==='leg curls')l.exercise='leg extension';});
+  d.fixLegExt=1;return d;
+}
 let DB=load();
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.logs)return Object.assign({},DEFAULTS,r);}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS));}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.logs)return fixLegExt(Object.assign({},DEFAULTS,r));}catch(e){}return fixLegExt(JSON.parse(JSON.stringify(DEFAULTS)));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast('storage blocked','pr');}}
 const uid=()=>Math.random().toString(36).slice(2,9);
 const e1rm=(w,r)=>r<=1?w:Math.round(w*(1+r/30));
@@ -2211,7 +2218,7 @@ function initForms(){
   $('#importFile').onchange=e=>{
     const f=e.target.files[0];if(!f)return;
     const rd=new FileReader();
-    rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d&&d.logs){DB=Object.assign({},DEFAULTS,d);save();renderAll();toast('imported');}else toast('bad file');}catch(err){toast('bad file');}};
+    rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d&&d.logs){DB=fixLegExt(Object.assign({},DEFAULTS,d));save();renderAll();toast('imported');}else toast('bad file');}catch(err){toast('bad file');}};
     rd.readAsText(f);e.target.value='';
   };
   $('#sheet .scrim').onclick=closeSheet;
